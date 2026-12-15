@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { PortfolioItem, Section } from "@/lib/types";
 
-const services = ["Kaos polos", "Kaos sablon", "Kaos polo", "Seragam kantor", "Merchandise event", "Tote bag"];
+const services = ["Kaos polos", "Kaos sablon", "Kaos polo", "Seragam kantor", "Kaos komunitas", "Merchandise event", "Tote bag", "DTF full color"];
 
 // Hero berbasis golden ratio: kolom 61,8% / 38,2%, foto persegi panjang emas, skala huruf φ
 export function Hero({ hero, portfolio }: { hero?: Section; portfolio: PortfolioItem[] }) {
@@ -63,12 +63,12 @@ export function Hero({ hero, portfolio }: { hero?: Section; portfolio: Portfolio
         </div>
       </div>
 
-      <div className="border-t border-ink/10 bg-white/60">
-        <ul className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-g3 gap-y-g1 px-g3 py-g2 text-sm font-medium text-ink/70">
-          {services.map((s, i) => (
-            <li key={s} className="flex items-center gap-g3">{i > 0 && <span aria-hidden className="h-1 w-1 rounded-full bg-accent" />}{s}</li>
+      <div className="overflow-hidden bg-ink py-g2 text-cream" aria-hidden>
+        <div className="flex w-max animate-marquee gap-g4 whitespace-nowrap text-sm font-bold uppercase tracking-[0.2em]">
+          {[...services, ...services, ...services, ...services].map((w, i) => (
+            <span key={i} className="flex items-center gap-g4">{w}<span className="text-accent">✦</span></span>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   );
