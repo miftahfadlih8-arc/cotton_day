@@ -48,12 +48,12 @@ export default async function ProductPage({ params }: PageProps<"/katalog/[slug]
   };
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-2">
+    <div className="mx-auto grid max-w-6xl gap-10 px-g3 py-g5 md:grid-cols-[1.618fr_1fr]">
       <JsonLd data={productLd} />
       <ProductGallery name={p.name} images={p.images} colors={p.colors} spec={p.material ?? undefined} />
       <div>
         <nav className="text-sm text-ink/60"><Link href="/katalog">Katalog</Link> / {p.name}</nav>
-        <h1 className="mt-2 text-3xl font-extrabold md:text-4xl">{p.name}</h1>
+        <h1 className="mt-2 text-g2 font-extrabold tracking-tight">{p.name}</h1>
         <p className="mt-4 text-lg text-ink/80">{p.description}</p>
         <dl className="mt-6 grid grid-cols-2 gap-4 rounded-2xl bg-white p-5 text-sm">
           {p.material && <div><dt className="text-ink/60">Bahan</dt><dd className="font-semibold">{p.material}</dd></div>}

@@ -23,11 +23,11 @@ export default async function SeoPage({ params }: PageProps<"/[slug]">) {
 
   const blocks = page.body.split(/\n{2,}/);
   return (
-    <article className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-extrabold leading-tight md:text-5xl">{page.title}</h1>
+    <article className="mx-auto max-w-3xl px-g3 py-g5">
+      <h1 className="text-g2 font-extrabold tracking-tight md:text-g3">{page.title}</h1>
       <div className="mt-8 space-y-4 text-lg leading-relaxed text-ink/80">
         {blocks.map((b, i) =>
-          b.startsWith("## ") ? <h2 key={i} className="pt-4 text-2xl font-bold text-ink">{b.slice(3)}</h2> : <p key={i}>{b}</p>,
+          b.startsWith("## ") ? <h2 key={i} className="pt-4 text-g1 font-bold text-ink">{b.slice(3)}</h2> : <p key={i}>{b}</p>,
         )}
       </div>
       <div className="mt-10 flex flex-wrap gap-3">

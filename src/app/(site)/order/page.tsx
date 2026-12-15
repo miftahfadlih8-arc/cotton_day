@@ -17,8 +17,8 @@ async function Form({ searchParams }: { searchParams: Promise<{ produk?: string 
 
 export default function OrderPage({ searchParams }: PageProps<"/order">) {
   return (
-    <section className="mx-auto max-w-3xl px-4 py-12">
-      <h1 className="text-3xl font-extrabold md:text-4xl">Order kaos</h1>
+    <section className="mx-auto max-w-3xl px-g3 py-g5">
+      <h1 className="text-g2 font-extrabold tracking-tight">Order kaos</h1>
       <p className="mb-8 mt-2 text-ink/70">Isi form di bawah. Kami balas dengan penawaran harga dalam 1×24 jam kerja.</p>
       <Suspense fallback={<div className="h-96 rounded-2xl bg-white" />}>
         <Form searchParams={searchParams as Promise<{ produk?: string }>} />

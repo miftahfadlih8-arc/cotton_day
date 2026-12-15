@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 export default async function PortofolioPage() {
   const items = await getPortfolio();
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12">
-      <h1 className="text-4xl font-extrabold">Portofolio</h1>
+    <div className="mx-auto max-w-6xl px-g3 py-g5">
+      <h1 className="text-g2 font-extrabold tracking-tight md:text-g3">Portofolio</h1>
       <p className="mt-2 text-ink/70">Sebagian kaos yang sudah kami produksi.</p>
       {items.length === 0 ? (
         <p className="mt-10 rounded-2xl bg-white p-8 text-center text-ink/60">Portofolio segera hadir.</p>

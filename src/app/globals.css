@@ -6,10 +6,29 @@
   --color-sand: #efe8da;
   --color-accent: #e2562b;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  /* Golden ratio (φ = 1.618): skala huruf dan jarak */
+  --text-g1: 1.618rem;
+  --text-g1--line-height: 1.25;
+  --text-g2: 2.618rem;
+  --text-g2--line-height: 1.1;
+  --text-g3: 4.236rem;
+  --text-g3--line-height: 1.02;
+  --text-lead: 1.236rem;
+  --text-lead--line-height: 1.618;
+  --spacing-g1: 0.618rem;
+  --spacing-g2: 1rem;
+  --spacing-g3: 1.618rem;
+  --spacing-g4: 2.618rem;
+  --spacing-g5: 4.236rem;
+  --spacing-g6: 6.854rem;
+  --aspect-golden: 1.618 / 1;
+  --aspect-golden-portrait: 1 / 1.618;
 }
 
 body {
   font-family: var(--font-sans);
+  line-height: 1.618;
 }
 
 html {

@@ -43,7 +43,7 @@ export function TeeMockup({ color, kind = "tee", spec, className = "" }: {
         </>
       )}
       {spec && (
-        <text x="150" y="190" textAnchor="middle" fontFamily="ui-sans-serif, system-ui, sans-serif" fontSize="13" fontWeight="700" letterSpacing="2"
+        <text x="150" y="190" textAnchor="middle" fontFamily="ui-sans-serif, system-ui, sans-serif" fontSize="10" fontWeight="700" letterSpacing="1.5"
           fill={light ? "rgba(0,0,0,.35)" : "rgba(255,255,255,.4)"}>{spec.toUpperCase()}</text>
       )}
     </svg>
@@ -56,4 +56,4 @@ function isLight(hex: string) {
   return 0.299 * r + 0.587 * g + 0.114 * b > 160;
 }
 
-export const mockupKind = (name: string): "tee" | "polo" => (/polo|lacoste/i.test(name) ? "polo" : "tee");
+export const mockupKind = (name: string): "tee" | "polo" => (/\bpolo\b|lacoste/i.test(name) ? "polo" : "tee");

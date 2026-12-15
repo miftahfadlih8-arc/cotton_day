@@ -26,10 +26,10 @@ export default async function Home() {
       {hero?.published !== false && <Hero hero={hero} portfolio={portfolio} />}
 
       {usp?.published !== false && usp && (
-        <section className="bg-ink py-16 text-cream">
-          <div className="mx-auto max-w-6xl px-4">
-            <h2 className="text-3xl font-extrabold">{usp.title}</h2>
-            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <section className="bg-ink py-g5 md:py-g6 text-cream">
+          <div className="mx-auto max-w-6xl px-g3">
+            <h2 className="text-g2 font-extrabold tracking-tight">{usp.title}</h2>
+            <div className="mt-g4 grid gap-g3 sm:grid-cols-2 lg:grid-cols-4">
               {((usp.data as { items?: Item[] }).items ?? []).map((i) => (
                 <div key={i.title} className="rounded-2xl bg-cream/5 p-6">
                   <h3 className="text-lg font-bold text-accent">{i.title}</h3>
@@ -41,25 +41,25 @@ export default async function Home() {
         </section>
       )}
 
-      <section id="katalog" className="mx-auto max-w-6xl px-4 py-16">
-        <div className="flex items-end justify-between gap-4">
+      <section id="katalog" className="mx-auto max-w-6xl px-g3 py-g5 md:py-g6">
+        <div className="flex items-end justify-between gap-g3">
           <div>
-            <h2 className="text-3xl font-extrabold">Pilihan bahan</h2>
+            <h2 className="text-g2 font-extrabold tracking-tight">Pilihan bahan</h2>
             <p className="mt-2 text-ink/70">Pilih bahan dan warna, lalu kirim desain Anda.</p>
           </div>
           <Link href="/katalog" className="hidden font-semibold text-accent sm:block">Semua katalog →</Link>
         </div>
-        <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-g4 grid gap-g3 sm:grid-cols-2 lg:grid-cols-3">
           {products.slice(0, 6).map((p) => <ProductCard key={p.id} product={p} />)}
         </div>
       </section>
 
       {how?.published !== false && how && (
-        <section id="cara-order" className="bg-sand py-16">
-          <div className="mx-auto max-w-6xl px-4">
-            <h2 className="text-3xl font-extrabold">{how.title}</h2>
+        <section id="cara-order" className="bg-sand py-g5 md:py-g6">
+          <div className="mx-auto max-w-6xl px-g3">
+            <h2 className="text-g2 font-extrabold tracking-tight">{how.title}</h2>
             {how.subtitle && <p className="mt-2 text-ink/70">{how.subtitle}</p>}
-            <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <ol className="mt-g4 grid gap-g3 sm:grid-cols-2 lg:grid-cols-4">
               {((how.data as { steps?: Item[] }).steps ?? []).map((s, i) => (
                 <li key={s.title} className="rounded-2xl bg-white p-6">
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent font-bold text-white">{i + 1}</span>
@@ -73,12 +73,12 @@ export default async function Home() {
       )}
 
       {portfolio.length > 0 && (
-        <section className="mx-auto max-w-6xl px-4 py-16">
+        <section className="mx-auto max-w-6xl px-g3 py-g5 md:py-g6">
           <div className="flex items-end justify-between">
-            <h2 className="text-3xl font-extrabold">Hasil produksi kami</h2>
+            <h2 className="text-g2 font-extrabold tracking-tight">Hasil produksi kami</h2>
             <Link href="/portofolio" className="font-semibold text-accent">Lihat semua →</Link>
           </div>
-          <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
+          <div className="mt-g4 grid grid-cols-2 gap-g3 md:grid-cols-4">
             {portfolio.slice(0, 8).map((p) => (
               <figure key={p.id} className="overflow-hidden rounded-2xl bg-white">
                 <div className="relative aspect-square bg-sand">
@@ -91,21 +91,21 @@ export default async function Home() {
         </section>
       )}
 
-      <section id="order" className="bg-ink py-16">
-        <div className="mx-auto max-w-4xl px-4">
-          <h2 className="text-3xl font-extrabold text-cream">Minta penawaran harga</h2>
+      <section id="order" className="bg-ink py-g5 md:py-g6">
+        <div className="mx-auto max-w-4xl px-g3">
+          <h2 className="text-g2 font-extrabold tracking-tight text-cream">Minta penawaran harga</h2>
           <p className="mb-8 mt-2 text-cream/70">Gratis dan tanpa komitmen. Kami balas lewat WhatsApp.</p>
           <OrderForm products={products} whatsapp={settings.contact.whatsapp} />
         </div>
       </section>
 
       {faq?.published !== false && faqItems.length > 0 && (
-        <section id="faq" className="mx-auto max-w-3xl px-4 py-16">
+        <section id="faq" className="mx-auto max-w-3xl px-g3 py-g5 md:py-g6">
           <JsonLd data={{
             "@context": "https://schema.org", "@type": "FAQPage",
             mainEntity: faqItems.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
           }} />
-          <h2 className="text-3xl font-extrabold">{faq?.title}</h2>
+          <h2 className="text-g2 font-extrabold tracking-tight">{faq?.title}</h2>
           <div className="mt-6 divide-y divide-ink/10 rounded-2xl bg-white">
             {faqItems.map((f) => (
               <details key={f.q} className="group p-5">
@@ -120,10 +120,33 @@ export default async function Home() {
         </section>
       )}
 
+      <section className="border-t border-ink/10">
+        <div className="mx-auto grid max-w-6xl items-center gap-g4 px-g3 py-g5 md:grid-cols-[1fr_1.618fr] md:py-g6">
+          <div>
+            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Lokasi workshop</p>
+            <h2 className="mt-g2 text-g2 font-extrabold tracking-tight">Datang & lihat bahan langsung</h2>
+          </div>
+          <div className="rounded-2xl bg-white p-g4">
+            <p className="text-lead font-semibold">{settings.contact.address}</p>
+            {settings.contact.hours && <p className="mt-g1 text-ink/70">{settings.contact.hours}</p>}
+            <div className="mt-g3 flex flex-wrap gap-g2">
+              {settings.contact.maps_url && (
+                <a href={settings.contact.maps_url} target="_blank" rel="noopener"
+                  className="rounded-full bg-ink px-g4 py-g2 font-semibold text-cream hover:bg-accent">Buka di Google Maps</a>
+              )}
+              {settings.contact.whatsapp && (
+                <a href={waLink(settings.contact.whatsapp, "Halo COTTONDAY, saya mau mampir ke workshop.")}
+                  className="rounded-full border border-ink/30 px-g4 py-g2 font-semibold hover:border-ink">Janjian via WhatsApp</a>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {cta?.published !== false && cta && (
-        <section className="mx-auto mb-16 max-w-6xl px-4">
+        <section className="mx-auto mb-16 max-w-6xl px-g3">
           <div className="rounded-3xl bg-accent px-8 py-12 text-center text-white">
-            <h2 className="text-3xl font-extrabold">{cta.title}</h2>
+            <h2 className="text-g2 font-extrabold tracking-tight">{cta.title}</h2>
             {cta.subtitle && <p className="mx-auto mt-3 max-w-xl text-white/90">{cta.subtitle}</p>}
             {settings.contact.whatsapp && (
               <a href={waLink(settings.contact.whatsapp, "Halo COTTONDAY, saya mau konsultasi order kaos.")}
