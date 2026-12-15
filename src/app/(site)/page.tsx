@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { getPortfolio, getProducts, getSections, getSettings } from "@/lib/content";
 import { ProductCard } from "@/components/product-card";
 import { JsonLd } from "@/components/json-ld";
@@ -7,6 +6,8 @@ import { waLink } from "@/lib/format";
 import { OrderForm } from "./order/order-form";
 import { Hero } from "@/components/hero";
 import { FeatureIcon } from "@/components/feature-icon";
+import { Reveal } from "@/components/reveal";
+import { PortfolioCarousel } from "@/components/portfolio-carousel";
 
 type Item = { title: string; text: string };
 type Faq = { q: string; a: string };
@@ -29,16 +30,16 @@ export default async function Home() {
       {usp?.published !== false && usp && (
         <section className="bg-ink py-g5 md:py-g6 text-cream">
           <div className="mx-auto max-w-6xl px-g3">
-            <h2 className="text-g2 font-extrabold tracking-tight">{usp.title}</h2>
+            <Reveal><h2 className="text-g2 font-extrabold tracking-tight">{usp.title}</h2></Reveal>
             <div className="mt-g4 grid gap-g3 sm:grid-cols-2 lg:grid-cols-4">
               {((usp.data as { items?: Item[] }).items ?? []).map((i, idx) => (
-                <div key={i.title} className="flex items-start gap-g2 rounded-2xl bg-cream/5 p-g3 ring-1 ring-cream/10 transition hover:bg-cream/10">
+                <Reveal key={i.title} delay={idx * 120} className="flex items-start gap-g2 rounded-2xl bg-cream/5 p-g3 ring-1 ring-cream/10 transition duration-300 hover:-translate-y-1 hover:bg-cream/10 hover:ring-accent/40">
                   <FeatureIcon title={i.title} index={idx} />
                   <div>
                     <h3 className="text-lg font-bold leading-tight text-accent">{i.title}</h3>
                     <p className="mt-g1 text-cream/80">{i.text}</p>
                   </div>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -46,30 +47,32 @@ export default async function Home() {
       )}
 
       <section id="katalog" className="mx-auto max-w-6xl px-g3 py-g5 md:py-g6">
-        <div className="flex items-end justify-between gap-g3">
+        <Reveal className="flex items-end justify-between gap-g3">
           <div>
             <h2 className="text-g2 font-extrabold tracking-tight">Pilihan bahan</h2>
             <p className="mt-2 text-ink/70">Pilih bahan dan warna, lalu kirim desain Anda.</p>
           </div>
           <Link href="/katalog" className="hidden font-semibold text-accent sm:block">Semua katalog →</Link>
-        </div>
+        </Reveal>
         <div className="mt-g4 grid gap-g3 sm:grid-cols-2 lg:grid-cols-3">
-          {products.slice(0, 6).map((p) => <ProductCard key={p.id} product={p} />)}
+          {products.slice(0, 6).map((p, i) => <Reveal key={p.id} delay={(i % 3) * 120}><ProductCard product={p} /></Reveal>)}
         </div>
       </section>
 
       {how?.published !== false && how && (
         <section id="cara-order" className="bg-sand py-g5 md:py-g6">
           <div className="mx-auto max-w-6xl px-g3">
-            <h2 className="text-g2 font-extrabold tracking-tight">{how.title}</h2>
-            {how.subtitle && <p className="mt-2 text-ink/70">{how.subtitle}</p>}
+            <Reveal>
+              <h2 className="text-g2 font-extrabold tracking-tight">{how.title}</h2>
+              {how.subtitle && <p className="mt-2 text-ink/70">{how.subtitle}</p>}
+            </Reveal>
             <ol className="mt-g4 grid gap-g3 sm:grid-cols-2 lg:grid-cols-4">
               {((how.data as { steps?: Item[] }).steps ?? []).map((s, i) => (
-                <li key={s.title} className="rounded-2xl bg-white p-6">
+                <Reveal as="li" key={s.title} delay={i * 120} className="rounded-2xl bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-accent font-bold text-white">{i + 1}</span>
                   <h3 className="mt-4 font-bold">{s.title}</h3>
                   <p className="mt-1 text-ink/70">{s.text}</p>
-                </li>
+                </Reveal>
               ))}
             </ol>
           </div>
@@ -77,28 +80,24 @@ export default async function Home() {
       )}
 
       {portfolio.length > 0 && (
-        <section className="mx-auto max-w-6xl px-g3 py-g5 md:py-g6">
-          <div className="flex items-end justify-between">
-            <h2 className="text-g2 font-extrabold tracking-tight">Hasil produksi kami</h2>
-            <Link href="/portofolio" className="font-semibold text-accent">Lihat semua →</Link>
-          </div>
-          <div className="mt-g4 grid grid-cols-2 gap-g3 md:grid-cols-4">
-            {portfolio.slice(0, 8).map((p) => (
-              <figure key={p.id} className="overflow-hidden rounded-2xl bg-white">
-                <div className="relative aspect-square bg-sand">
-                  {p.images[0] && <Image src={p.images[0]} alt={p.title} fill sizes="25vw" className="object-cover" />}
-                </div>
-                <figcaption className="p-3 text-sm font-semibold">{p.title}</figcaption>
-              </figure>
-            ))}
-          </div>
+        <section className="overflow-hidden py-g5 md:py-g6">
+          <Reveal className="mx-auto mb-g4 flex max-w-6xl items-end justify-between gap-g3 px-g3">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent">Portofolio</p>
+              <h2 className="mt-g1 text-g2 font-extrabold tracking-tight md:text-g3">Hasil produksi kami.</h2>
+            </div>
+            <Link href="/portofolio" className="hidden font-semibold text-accent sm:block">Lihat semua →</Link>
+          </Reveal>
+          <Reveal><PortfolioCarousel items={portfolio.slice(0, 10)} /></Reveal>
         </section>
       )}
 
       <section id="order" className="bg-ink py-g5 md:py-g6">
         <div className="mx-auto max-w-4xl px-g3">
-          <h2 className="text-g2 font-extrabold tracking-tight text-cream">Minta penawaran harga</h2>
-          <p className="mb-8 mt-2 text-cream/70">Gratis dan tanpa komitmen. Kami balas lewat WhatsApp.</p>
+          <Reveal>
+            <h2 className="text-g2 font-extrabold tracking-tight text-cream md:text-g3">Minta penawaran harga.</h2>
+            <p className="mb-8 mt-2 text-lead text-cream/70">Gratis dan tanpa komitmen. Kami balas lewat WhatsApp.</p>
+          </Reveal>
           <OrderForm products={products} whatsapp={settings.contact.whatsapp} />
         </div>
       </section>
@@ -109,7 +108,7 @@ export default async function Home() {
             "@context": "https://schema.org", "@type": "FAQPage",
             mainEntity: faqItems.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
           }} />
-          <h2 className="text-g2 font-extrabold tracking-tight">{faq?.title}</h2>
+          <Reveal><h2 className="text-g2 font-extrabold tracking-tight">{faq?.title}</h2></Reveal>
           <div className="mt-6 divide-y divide-ink/10 rounded-2xl bg-white">
             {faqItems.map((f) => (
               <details key={f.q} className="group p-5">

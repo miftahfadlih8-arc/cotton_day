@@ -23,12 +23,12 @@ export function ColorSwatches({ colors, max = 8 }: { colors: string[]; max?: num
 export function ProductCard({ product }: { product: Product }) {
   return (
     <Link href={`/katalog/${product.slug}`}
-      className="group flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-white transition hover:-translate-y-0.5 hover:shadow-md">
-      <div className="relative aspect-square bg-sand">
+      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-ink/10 bg-white transition duration-300 hover:-translate-y-1.5 hover:shadow-xl">
+      <div className="relative aspect-square overflow-hidden bg-sand">
         {product.images[0] ? (
-          <Image src={product.images[0]} alt={product.name} fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover" />
+          <Image src={product.images[0]} alt={product.name} fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover transition duration-700 ease-out group-hover:scale-105" />
         ) : (
-          <div className="flex h-full items-center justify-center gap-1 p-6">
+          <div className="flex h-full items-center justify-center gap-1 p-6 transition duration-700 ease-out group-hover:scale-105">
             {(product.colors.filter((c) => swatch(c)).slice(0, 3).length ? product.colors.filter((c) => swatch(c)).slice(0, 3) : ["Putih"]).map((c, i) => (
               <TeeMockup key={c} color={c} kind={mockupKind(product.name)}
                 className={`w-1/2 drop-shadow-sm ${i === 1 ? "-mx-8 z-10 scale-110" : "opacity-95"}`} />

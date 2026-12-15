@@ -27,10 +27,10 @@ export function Hero({ hero, portfolio }: { hero?: Section; portfolio: Portfolio
           {hero?.subtitle && <p className="mt-g3 max-w-[38rem] text-lead text-ink/70">{hero.subtitle}</p>}
 
           <div className="mt-g4 flex flex-wrap gap-g2">
-            <Link href="/order" className="rounded-full bg-ink px-g4 py-g2 font-semibold text-cream transition hover:bg-accent">
+            <Link href="/order" className="rounded-full bg-ink px-g4 py-g2 font-semibold text-cream transition hover:bg-accent active:scale-95">
               {data.cta_primary ?? "Minta penawaran gratis"}
             </Link>
-            <Link href="/katalog" className="rounded-full border border-ink/30 px-g4 py-g2 font-semibold transition hover:border-ink">
+            <Link href="/katalog" className="rounded-full border border-ink/30 px-g4 py-g2 font-semibold transition hover:border-ink active:scale-95">
               {data.cta_secondary ?? "Lihat bahan & warna"}
             </Link>
           </div>
@@ -49,7 +49,7 @@ export function Hero({ hero, portfolio }: { hero?: Section; portfolio: Portfolio
           {photos[0] && (
             <div className="relative aspect-golden-portrait overflow-hidden rounded-2xl bg-sand">
               <Image src={photos[0]} alt={hero?.title ?? "Hasil produksi COTTONDAY"} fill priority
-                sizes="(min-width:768px) 38vw, 90vw" className="object-cover" />
+                sizes="(min-width:768px) 38vw, 90vw" className="parallax-img object-cover" />
             </div>
           )}
           {photos[1] && (

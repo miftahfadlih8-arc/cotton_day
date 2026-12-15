@@ -45,3 +45,31 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee { animation: none; }
 }
+
+/* Reveal saat scroll */
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(1.618rem);
+    transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  [data-reveal][data-shown] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Parallax halus foto banner (browser yang mendukung scroll-driven animation) */
+  @supports (animation-timeline: view()) {
+    .parallax-img {
+      animation: parallax linear both;
+      animation-timeline: view();
+      animation-range: exit -20% exit 100%;
+    }
+    @keyframes parallax {
+      to { transform: scale(1.12) translateY(4%); }
+    }
+  }
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
