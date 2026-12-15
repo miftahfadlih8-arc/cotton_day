@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/json-ld";
 import { waLink } from "@/lib/format";
 import { OrderForm } from "./order/order-form";
 import { Hero } from "@/components/hero";
+import { FeatureIcon } from "@/components/feature-icon";
 
 type Item = { title: string; text: string };
 type Faq = { q: string; a: string };
@@ -30,9 +31,10 @@ export default async function Home() {
           <div className="mx-auto max-w-6xl px-g3">
             <h2 className="text-g2 font-extrabold tracking-tight">{usp.title}</h2>
             <div className="mt-g4 grid gap-g3 sm:grid-cols-2 lg:grid-cols-4">
-              {((usp.data as { items?: Item[] }).items ?? []).map((i) => (
-                <div key={i.title} className="rounded-2xl bg-cream/5 p-6">
-                  <h3 className="text-lg font-bold text-accent">{i.title}</h3>
+              {((usp.data as { items?: Item[] }).items ?? []).map((i, idx) => (
+                <div key={i.title} className="rounded-2xl bg-cream/5 p-6 ring-1 ring-cream/10 transition hover:bg-cream/10">
+                  <FeatureIcon title={i.title} index={idx} />
+                  <h3 className="mt-g3 text-lg font-bold text-accent">{i.title}</h3>
                   <p className="mt-2 text-cream/80">{i.text}</p>
                 </div>
               ))}
