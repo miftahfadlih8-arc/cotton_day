@@ -32,10 +32,12 @@ export default async function Home() {
             <h2 className="text-g2 font-extrabold tracking-tight">{usp.title}</h2>
             <div className="mt-g4 grid gap-g3 sm:grid-cols-2 lg:grid-cols-4">
               {((usp.data as { items?: Item[] }).items ?? []).map((i, idx) => (
-                <div key={i.title} className="rounded-2xl bg-cream/5 p-6 ring-1 ring-cream/10 transition hover:bg-cream/10">
+                <div key={i.title} className="flex items-start gap-g2 rounded-2xl bg-cream/5 p-g3 ring-1 ring-cream/10 transition hover:bg-cream/10">
                   <FeatureIcon title={i.title} index={idx} />
-                  <h3 className="mt-g3 text-lg font-bold text-accent">{i.title}</h3>
-                  <p className="mt-2 text-cream/80">{i.text}</p>
+                  <div>
+                    <h3 className="text-lg font-bold leading-tight text-accent">{i.title}</h3>
+                    <p className="mt-g1 text-cream/80">{i.text}</p>
+                  </div>
                 </div>
               ))}
             </div>

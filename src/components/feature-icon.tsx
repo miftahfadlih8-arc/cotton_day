@@ -23,7 +23,7 @@ const fallback = ["factory", "shirt", "brush", "clock"];
 export function FeatureIcon({ title, index }: { title: string; index: number }) {
   const key = rules.find(([re]) => re.test(title))?.[1] ?? fallback[index % fallback.length];
   return (
-    <span className="flex h-g5 w-g5 items-center justify-center rounded-xl bg-accent/15 text-accent ring-1 ring-accent/25">
+    <span className="flex h-g4 w-g4 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent ring-1 ring-accent/25">
       <svg viewBox="0 0 24 24" aria-hidden className="h-[61.8%] w-[61.8%]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
         {paths[key]}
       </svg>
