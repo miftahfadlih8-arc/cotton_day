@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/lib/types";
 import { rupiah, swatch } from "@/lib/format";
+import { TeeMockup, mockupKind } from "@/components/tee-mockup";
 
 export function ColorSwatches({ colors, max = 8 }: { colors: string[]; max?: number }) {
   return (
@@ -27,7 +28,12 @@ export function ProductCard({ product }: { product: Product }) {
         {product.images[0] ? (
           <Image src={product.images[0]} alt={product.name} fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover" />
         ) : (
-          <div className="flex h-full items-center justify-center text-5xl font-black text-ink/10">T</div>
+          <div className="flex h-full items-center justify-center gap-1 p-6">
+            {(product.colors.filter((c) => swatch(c)).slice(0, 3).length ? product.colors.filter((c) => swatch(c)).slice(0, 3) : ["Putih"]).map((c, i) => (
+              <TeeMockup key={c} color={c} kind={mockupKind(product.name)}
+                className={`w-1/2 drop-shadow-sm ${i === 1 ? "-mx-8 z-10 scale-110" : "opacity-95"}`} />
+            ))}
+          </div>
         )}
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">

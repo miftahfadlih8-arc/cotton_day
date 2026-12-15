@@ -5,6 +5,7 @@ import { ProductCard } from "@/components/product-card";
 import { JsonLd } from "@/components/json-ld";
 import { waLink } from "@/lib/format";
 import { OrderForm } from "./order/order-form";
+import { Hero } from "@/components/hero";
 
 type Item = { title: string; text: string };
 type Faq = { q: string; a: string };
@@ -18,46 +19,11 @@ export default async function Home() {
   const how = sections.how_to_order;
   const faq = sections.faq;
   const cta = sections.cta;
-  const heroData = (hero?.data ?? {}) as { cta_primary?: string; cta_secondary?: string; badges?: string[] };
   const faqItems = ((faq?.data as { items?: Faq[] })?.items) ?? [];
 
   return (
     <>
-      {hero?.published !== false && (
-        <section className="relative overflow-hidden">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-2 md:py-24">
-            <div>
-              <h1 className="text-4xl font-extrabold leading-tight tracking-tight md:text-6xl">
-                {hero?.title ?? "Kaos polos & custom Bekasi"}
-              </h1>
-              {hero?.subtitle && <p className="mt-5 text-lg text-ink/70">{hero.subtitle}</p>}
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/order" className="rounded-full bg-accent px-6 py-3 font-semibold text-white hover:brightness-95">
-                  {heroData.cta_primary ?? "Order sekarang"}
-                </Link>
-                <Link href="/katalog" className="rounded-full border-2 border-ink px-6 py-3 font-semibold hover:bg-ink hover:text-cream">
-                  {heroData.cta_secondary ?? "Lihat katalog"}
-                </Link>
-              </div>
-              {heroData.badges && (
-                <ul className="mt-8 flex flex-wrap gap-2 text-sm">
-                  {heroData.badges.map((b) => <li key={b} className="rounded-full bg-sand px-3 py-1">✓ {b}</li>)}
-                </ul>
-              )}
-            </div>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-sand">
-              {hero?.image_url ? (
-                <Image src={hero.image_url} alt={hero.title ?? "COTTONDAY"} fill priority sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
-              ) : (
-                <div className="flex h-full flex-col items-center justify-center gap-2 text-ink/30">
-                  <span className="text-8xl font-black">T</span>
-                  <span className="text-sm">Foto produk dari Admin &gt; Konten Website</span>
-                </div>
-              )}
-            </div>
-          </div>
-        </section>
-      )}
+      {hero?.published !== false && <Hero hero={hero} portfolio={portfolio} />}
 
       {usp?.published !== false && usp && (
         <section className="bg-ink py-16 text-cream">

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProduct, getProducts, getSettings } from "@/lib/content";
 import { ColorSwatches } from "@/components/product-card";
+import { ProductGallery } from "@/components/product-gallery";
 import { JsonLd } from "@/components/json-ld";
 import { rupiah, siteUrl, waLink } from "@/lib/format";
 
@@ -50,21 +50,7 @@ export default async function ProductPage({ params }: PageProps<"/katalog/[slug]
   return (
     <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 md:grid-cols-2">
       <JsonLd data={productLd} />
-      <div className="grid gap-3">
-        <div className="relative aspect-square overflow-hidden rounded-3xl bg-sand">
-          {p.images[0] ? <Image src={p.images[0]} alt={p.name} fill priority sizes="(min-width:768px) 50vw, 100vw" className="object-cover" />
-            : <div className="flex h-full items-center justify-center text-8xl font-black text-ink/10">T</div>}
-        </div>
-        {p.images.length > 1 && (
-          <div className="grid grid-cols-4 gap-3">
-            {p.images.slice(1, 5).map((src) => (
-              <div key={src} className="relative aspect-square overflow-hidden rounded-xl bg-sand">
-                <Image src={src} alt={p.name} fill sizes="12vw" className="object-cover" />
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
+      <ProductGallery name={p.name} images={p.images} colors={p.colors} spec={p.material ?? undefined} />
       <div>
         <nav className="text-sm text-ink/60"><Link href="/katalog">Katalog</Link> / {p.name}</nav>
         <h1 className="mt-2 text-3xl font-extrabold md:text-4xl">{p.name}</h1>
